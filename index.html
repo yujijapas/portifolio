@@ -1,0 +1,107 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio de Vídeos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Seção Início -->
+    <section id="inicio" >
+      <h1>Bem-vindo ao meu Portfólio</h1>
+      <img src="entrada.png" alt="Imagem de entrada" style="max-width: 100%; height: auto;">
+      <p>Explore meus vídeos e projetos criativos.</p>
+    </section>
+
+    <!-- Seção Portfólio -->
+    <section id="portfolio">
+      <h2>Portfólio</h2>
+      <img src="Yuji.png" alt="Imagem do Yuji" style="max-width: 100%; height: auto;">
+      <p>Aqui estarão seus projetos, imagens ou outras mídias.</p>
+    </section>
+
+    <!-- Seção Galeria -->
+    <section id="galeria">
+      <h2>Galeria de Vídeos</h2>
+
+      <!-- Carrossel de Vídeos -->
+      <div class="carrossel">
+        <button class="seta" onclick="mudarVideo(-1)">&#10094;</button>
+        <video id="videoCarrossel" controls>
+          <source src="DOC-20250710-WA0244..mp4" type="video/mp4">
+          Seu navegador não suporta vídeo HTML5.
+        </video>
+        <button class="seta" onclick="mudarVideo(1)">&#10095;</button>
+      </div>
+
+      <!-- Grupos de Vídeos -->
+      <div class="video-grid">
+        <div class="video-group">
+          <h3>Ultiy</h3>
+          <video controls src="ultiy.mp4" width="300"></video>
+          <video controls src="ultiy2.mp4" width="300"></video>
+        </div>
+
+        <div class="video-group">
+          <h3>Aico</h3>
+          <video controls src="aico.mp4" width="300"></video>
+          <video controls src="aico2.mp4" width="300"></video>
+        </div>
+
+        <div class="video-group">
+          <h3>Lucas</h3>
+          <video controls src="lucas.mp4" width="300"></video>
+          <video controls src="lucas2.mp4" width="300"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato">
+      <h2>Contato</h2>
+      <p>Entre em contato por email ou redes sociais.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 - Seu Nome. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- JavaScript do Carrossel -->
+  <script>
+    const videos = [
+      "DOC-20250710-WA0244..mp4",
+      "DOC-20250714-WA0070..mp4",
+      "DOC-20250716-WA0304..mp4",
+      "DOC-20250717-WA0134..mp4",
+      "ssstik.io_@ultiy__1753571887045.mp4",
+      "ssstik.io_@ultiy__1753571902663.mp4"
+    ];
+
+    let videoAtual = 0;
+    const videoElement = document.getElementById("videoCarrossel");
+
+    function mudarVideo(direcao) {
+      videoAtual = (videoAtual + direcao + videos.length) % videos.length;
+      videoElement.src = videos[videoAtual];
+    }
+  </script>
+
+</body>
+</html>
