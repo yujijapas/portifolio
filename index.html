@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfólio de Vídeos</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
+  <!-- Cabeçalho -->
   <header>
     <nav>
       <ul>
@@ -22,85 +24,88 @@
   <main>
 
     <!-- Seção Início -->
-    <section id="inicio" >
-      <h1>Bem-vindo ao meu Portfólio</h1>
-      <img src="entrada.png" alt="Imagem de entrada" style="max-width: 100%; height: auto;">
-      <p>Explore meus vídeos e projetos criativos.</p>
+    <section id="inicio">
+      <img src="entrada.png" alt="Imagem de entrada" class="hero-img">
     </section>
 
     <!-- Seção Portfólio -->
     <section id="portfolio">
       <h2>Portfólio</h2>
-      <img src="Yuji.png" alt="Imagem do Yuji" style="max-width: 100%; height: auto;">
-      <p>Aqui estarão seus projetos, imagens ou outras mídias.</p>
+      <img src="Yuji.png" alt="Imagem do Yuji" class="portfolio-img">
     </section>
 
     <!-- Seção Galeria -->
     <section id="galeria">
       <h2>Galeria de Vídeos</h2>
 
-      <!-- Carrossel de Vídeos -->
       <div class="carrossel">
         <button class="seta" onclick="mudarVideo(-1)">&#10094;</button>
-        <video id="videoCarrossel" controls>
-          <source src="DOC-20250710-WA0244..mp4" type="video/mp4">
-          Seu navegador não suporta vídeo HTML5.
-        </video>
+
+        <div class="video-box">
+          <video id="videoCarrossel" controls></video>
+          <div class="video-info">
+            <h3 id="videoTitulo"></h3>
+            <p id="videoAutor"></p>
+            <a id="perfilLink" href="#" target="_blank" class="perfil-btn">Ver Perfil</a>
+          </div>
+        </div>
+
         <button class="seta" onclick="mudarVideo(1)">&#10095;</button>
-      </div>
-
-      <!-- Grupos de Vídeos -->
-      <div class="video-grid">
-        <div class="video-group">
-          <h3>Ultiy</h3>
-          <video controls src="ultiy.mp4" width="300"></video>
-          <video controls src="ultiy2.mp4" width="300"></video>
-        </div>
-
-        <div class="video-group">
-          <h3>Aico</h3>
-          <video controls src="aico.mp4" width="300"></video>
-          <video controls src="aico2.mp4" width="300"></video>
-        </div>
-
-        <div class="video-group">
-          <h3>Lucas</h3>
-          <video controls src="lucas.mp4" width="300"></video>
-          <video controls src="lucas2.mp4" width="300"></video>
-        </div>
       </div>
     </section>
 
     <!-- Seção Contato -->
     <section id="contato">
       <h2>Contato</h2>
-      <p>Entre em contato por email ou redes sociais.</p>
+      <div class="redes">
+        <a href="https://www.instagram.com/theoeyuji" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="https://www.tiktok.com/@theoeyuji" target="_blank"><i class="fab fa-tiktok"></i> TikTok</a>
+        <a href="https://www.facebook.com/theoe.yuji.1" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="mailto:theoeyuji@gmail.com"><i class="fas fa-envelope"></i> Gmail</a>
+      </div>
     </section>
 
   </main>
 
+  <!-- Rodapé -->
   <footer>
-    <p>&copy; 2025 - Seu Nome. Todos os direitos reservados.</p>
+    <p>&copy; 2025 - theoeyuji. Orçamentos aberto em meu pv.</p>
   </footer>
 
   <!-- JavaScript do Carrossel -->
   <script>
     const videos = [
-      "DOC-20250710-WA0244..mp4",
-      "DOC-20250714-WA0070..mp4",
-      "DOC-20250716-WA0304..mp4",
-      "DOC-20250717-WA0134..mp4",
-      "ssstik.io_@ultiy__1753571887045.mp4",
-      "ssstik.io_@ultiy__1753571902663.mp4"
+      { src: "ultiy.mp4", titulo: "Video", autor: "Ultiy_", perfil: "https://www.youtube.com/@Ultiy1/featured" },
+      { src: "ultiy2.mp4", titulo: "Video", autor: "Ultiy_", perfil: "https://www.youtube.com/@Ultiy1/featured" },
+      { src: "aico.mp4", titulo: "Video", autor: "eu_aico", perfil: "https://www.youtube.com/@eu_aico" },
+      { src: "aico2.mp4", titulo: "Video", autor: "eu_aico", perfil: "https://www.youtube.com/@eu_aico" },
+      { src: "lucas.mp4", titulo: "Video", autor: "DropMount", perfil: "https://www.youtube.com/@DropMountCanal" },
+      { src: "lucas2.mp4", titulo: "Video", autor: "DropMount", perfil: "https://www.youtube.com/@DropMountCanal" }
     ];
 
-    let videoAtual = 0;
-    const videoElement = document.getElementById("videoCarrossel");
+    let indiceAtual = 0;
+    const videoCarrossel = document.getElementById("videoCarrossel");
+    const videoTitulo = document.getElementById("videoTitulo");
+    const videoAutor = document.getElementById("videoAutor");
+    const perfilLink = document.getElementById("perfilLink");
+
+    function carregarVideo(index) {
+      if (index < 0) indiceAtual = videos.length - 1;
+      else if (index >= videos.length) indiceAtual = 0;
+      else indiceAtual = index;
+
+      const videoAtual = videos[indiceAtual];
+      videoCarrossel.src = videoAtual.src;
+      videoTitulo.textContent = videoAtual.titulo;
+      videoAutor.textContent = "Usuário: " + videoAtual.autor;
+      perfilLink.href = videoAtual.perfil;
+    }
 
     function mudarVideo(direcao) {
-      videoAtual = (videoAtual + direcao + videos.length) % videos.length;
-      videoElement.src = videos[videoAtual];
+      carregarVideo(indiceAtual + direcao);
     }
+
+    carregarVideo(indiceAtual);
   </script>
 
 </body>
